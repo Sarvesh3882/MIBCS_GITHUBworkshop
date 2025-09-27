@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Clone</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header: Top Navigation Bar -->
+    <header class="header">
+        <nav class="nav-bar">
+            <div class="nav-left">
+                <button class="hamburger" aria-label="Open sidebar">
+                    <!-- Hamburger Icon -->
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <a href="#" class="logo">
+                    <!-- YouTube Logo (SVG) -->
+                    <svg height="30" viewBox="0 0 90 20" fill="none">
+                        <rect x="0" y="2" width="30" height="16" rx="4" fill="#FF0000"/>
+                        <polygon points="12,7 22,10 12,13" fill="#fff"/>
+                        <text x="35" y="15" font-size="14" fill="#222" font-family="Arial, sans-serif">YouTube</text>
+                    </svg>
+                </a>
+            </div>
+            <div class="nav-center">
+                <form class="search-bar" role="search">
+                    <input type="text" placeholder="Search" aria-label="Search">
+                    <button type="submit" class="search-btn" aria-label="Search">
+                        <!-- Search Icon SVG -->
+                        <svg width="20" height="20" fill="none">
+                            <circle cx="9" cy="9" r="8" stroke="#222" stroke-width="2"/>
+                            <line x1="15" y1="15" x2="19" y2="19" stroke="#222" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" aria-label="Upload">
+                    <!-- Upload Icon SVG -->
+                    <svg width="24" height="24" fill="none">
+                        <path d="M12 4v12M12 4l-4 4M12 4l4 4" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="4" y="16" width="16" height="4" rx="2" fill="#FF0000"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" aria-label="Notifications">
+                    <!-- Bell Icon SVG -->
+                    <svg width="24" height="24" fill="none">
+                        <path d="M12 22c1.1 0 2-.9 2-2H10a2 2 0 002 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 00-3 0v.68C7.63 5.36 6 7.92 6 11v5l-1.7 1.7A1 1 0 006 20h12a1 1 0 00.7-1.7L18 16z" stroke="#222" stroke-width="2" fill="none"/>
+                    </svg>
+                </button>
+                <button class="avatar-btn" aria-label="User">
+                    <!-- User Avatar Placeholder -->
+                    <img src="data:image/png;base64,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" alt="User Avatar">
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Home Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <path d="M3 12L12 4l9 8v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8z" stroke="#222" stroke-width="2" fill="none"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Subscriptions Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <rect x="3" y="7" width="18" height="10" rx="2" stroke="#222" stroke-width="2"/>
+                                <polygon points="10,10 16,12 10,14" fill="#FF0000"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Subscriptions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Shorts Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <path d="M7 4l10 8-10 8V4z" fill="#FF0000"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Shorts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Library Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <rect x="4" y="4" width="16" height="16" rx="2" stroke="#222" stroke-width="2"/>
+                                <rect x="8" y="8" width="8" height="8" rx="1" fill="#FF0000"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Library</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- History Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#222" stroke-width="2"/>
+                                <path d="M12 6v6l4 2" stroke="#FF0000" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Watch Later Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#222" stroke-width="2"/>
+                                <path d="M12 8v5l3 2" stroke="#FF0000" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Watch Later</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="sidebar-icon">
+                            <!-- Liked Videos Icon SVG -->
+                            <svg width="24" height="24" fill="none">
+                                <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 017.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3A5.5 5.5 0 0122 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" stroke="#222" stroke-width="2" fill="none"/>
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Liked Videos</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Trending Section -->
+        <section class="section trending">
+            <h2>Trending</h2>
+            <div class="video-row">
+                <!-- Video Card Example -->
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcS70sEe5kzLA21ILEJ-Sw9cIqC1DmqcYmR-QOpN0sM6UyTTJlJJ5L_ykCkFOiM6lSRMQ9zwv3SVzCEblf5aKHiQ7ql3NrgEmZ7xtAdmXQ" alt="Trending Video 1">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <!-- Play Icon SVG -->
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Trending Video Title 1</h3>
+                        <p class="channel-name">Channel Name</p>
+                        <p class="video-meta">1.2M views • 2 hours ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="data:image/jpeg;base64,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" alt="Trending Video 2">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Trending Video Title 2</h3>
+                        <p class="channel-name">Channel Name</p>
+                        <p class="video-meta">980K views • 1 day ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Trending+3" alt="Trending Video 3">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Trending Video Title 3</h3>
+                        <p class="channel-name">Channel Name</p>
+                        <p class="video-meta">500K views • 3 days ago</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Recommended Section -->
+        <section class="section recommended">
+            <h2>Recommended</h2>
+            <div class="video-grid">
+                <!-- Repeat Video Cards -->
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+1" alt="Video 1">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">How to Build a YouTube Clone</h3>
+                        <p class="channel-name">Code Academy</p>
+                        <p class="video-meta">120K views • 1 week ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+2" alt="Video 2">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Top 10 CSS Tricks</h3>
+                        <p class="channel-name">Design Hub</p>
+                        <p class="video-meta">80K views • 2 days ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+3" alt="Video 3">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Gaming Highlights</h3>
+                        <p class="channel-name">GamerZone</p>
+                        <p class="video-meta">300K views • 3 days ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+4" alt="Video 4">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Music Mix 2024</h3>
+                        <p class="channel-name">Music World</p>
+                        <p class="video-meta">1M views • 1 month ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+5" alt="Video 5">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Latest Tech News</h3>
+                        <p class="channel-name">Tech Today</p>
+                        <p class="video-meta">50K views • 5 hours ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Video+6" alt="Video 6">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Cooking Masterclass</h3>
+                        <p class="channel-name">Chef's Table</p>
+                        <p class="video-meta">200K views • 2 weeks ago</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Optional: Latest Uploads Section -->
+        <section class="section latest">
+            <h2>Latest Uploads</h2>
+            <div class="video-row">
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Latest+1" alt="Latest Upload 1">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Latest Upload Title 1</h3>
+                        <p class="channel-name">Channel Name</p>
+                        <p class="video-meta">10K views • 1 hour ago</p>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="thumbnail">
+                        <img src="https://via.placeholder.com/320x180?text=Latest+2" alt="Latest Upload 2">
+                        <div class="overlay">
+                            <span class="play-icon">
+                                <svg width="40" height="40" fill="none">
+                                    <circle cx="20" cy="20" r="18" fill="rgba(0,0,0,0.6)"/>
+                                    <polygon points="16,13 28,20 16,27" fill="#fff"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Latest Upload Title 2</h3>
+                        <p class="channel-name">Channel Name</p>
+                        <p class="video-meta">8K views • 2 hours ago</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">Company Info</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Developers</h4>
+                <ul>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Docs</a></li>
+                    <li><a href="#">Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 YouTube Clone. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sidebar Toggle Script -->
+    <script>
+        // Sidebar toggle for mobile
+        const hamburger = document.querySelector('.hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
